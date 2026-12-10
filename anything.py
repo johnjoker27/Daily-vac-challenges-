@@ -966,3 +966,152 @@ ELSE
     OUTPUT "Weekday"
 ENDIF 
 
+
+
+class Node:
+    def __init__(self,data):
+        self.data = data
+        self.left = None
+        self.right = None
+
+
+class BinarySearchTree:
+    def __init__(self):
+        self.root = None    
+
+    def insert(self, data):
+        new_node = Node(data)
+
+        if self.root == None:
+            self.root = new_node
+            return "inserted"
+
+        current = self.root
+
+        while True:
+            if data < current.data:
+                if current.left == None:
+                    current.left = new_node
+                    break
+                else:
+                    current = current.left
+
+            elif data > current.data:
+                if current.right == None:
+                    current.right = new_node
+                    break 
+                else:
+                    current = current.right
+
+    def insert(self, data):
+        new_node = Node(data)
+
+        if self.root == None:
+            self.root = new_node
+            return "inserted" 
+
+        current = self.root
+
+        while True:
+            if data < current.data:
+                if current.left == None:
+                    current.left = self.root
+                    break
+                else:
+                    current = current.left
+
+            elif data > current.data:
+                if current.right == None:
+                    current.right = new_node
+                    break
+                else:
+                    current = current.right
+
+            else:
+                return "Duplicate value"
+
+        return "inserted"
+
+
+
+    def search(self, data):
+
+        current = self.root
+
+        while current != None:
+
+            if data == current.data:
+                return True
+
+            elif data < current.left:
+                current = current.left 
+
+            else:
+                current = current.right 
+
+        return False 
+
+    def find_min(self):
+
+        if self.root == None:
+            return None 
+
+        current = self.root 
+
+        while current.left != None:
+            current = current.left
+
+        return current.data
+    
+    def find_max(self):
+
+        if self.root == None:
+            return None
+
+        current = self.root
+
+        while current.right != None:
+            current = current.right
+
+        return current.data
+
+    def delete(self, data):
+        current = self.root
+        parent = None
+
+        while current != None and current.data != data:
+
+            parent = current 
+
+            if data < current.data:
+                current = current.left
+            else: 
+                current = current.right
+
+        if current.left == None and current.right == None:
+
+            if parent.left == current:
+                parent.left = None
+            else:
+                parent.right = None
+
+    def delete(self, data):
+        current = self.root
+        parent = None
+
+        if current == None:
+            return "Value not found"
+
+        if current.left == None and current.right == None:
+
+            if parent == None:
+                self.root = None
+
+            elif parent.left == current:
+                parent.left = None
+
+            else:
+                parent.right = None
+        return "Deleted"
+                
+
